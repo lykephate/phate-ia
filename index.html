@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="TOMAS IA">
+    <title>TOMAS IA - Nutrición Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: #F5F1E8;
+            overscroll-behavior-y: none;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            padding: 60px 20px 30px;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 0 20px;
+            margin-top: -20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background: linear-gradient(180deg, #2C3E50 0%, #1a252f 100%);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.25);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.5; }
+        
+        .btn-secondary {
+            background: linear-gradient(180deg, #6B7C54 0%, #5a6945 100%);
+        }
+        
+        .textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            resize: none;
+            font-family: inherit;
+        }
+        
+        .textarea:focus { outline: none; border-color: #2C3E50; }
+        
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .progress-item { text-align: center; }
+        
+        .progress-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 10px;
+            position: relative;
+        }
+        
+        .progress-circle svg { transform: rotate(-90deg); }
+        
+        .progress-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .progress-label { font-size: 12px; color: #666; font-weight: 500; }
+        
+        .progress-bar-container { margin-bottom: 15px; }
+        
+        .progress-bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .progress-bar { height: 6px; background: #e0e0e0; border-radius: 10px; }
+        
+        .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .meal-item {
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 12px;
+        }
+        
+        .meal-photo {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        
+        .meal-icon {
+            width: 60px;
+            height: 60px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        
+        .meal-info { flex: 1; }
+        
+        .meal-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .meal-rating {
+            background: #E8DCC4;
+            color: #2C3E50;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+        
+        .meal-macros {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        
+        .meal-suggestion { font-size: 11px; color: #888; font-style: italic; }
+        
+        .todo-item {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .checkbox { width: 24px; height: 24px; accent-color: #6B7C54; }
+        .todo-text { flex: 1; font-size: 15px; }
+        .todo-text.completed { text-decoration: line-through; color: #999; }
+        
+        .nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #e0e0e0;
+            padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+        }
+        
+        .nav-container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #999;
+            padding: 8px 20px;
+        }
+        
+        .nav-btn.active { color: #2C3E50; }
+        .nav-icon { font-size: 24px; }
+        .nav-label { font-size: 11px; font-weight: 500; }
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            display: none;
+            align-items: flex-end;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 20px;
+            animation: slideUp 0.3s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title { font-size: 20px; font-weight: 700; }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #999;
+            line-height: 1;
+        }
+        
+        .preview-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .hidden { display: none !important; }
+        
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Vista Home -->
+        <div id="view-home">
+            <div class="header">
+                <div class="container">
+                    <h1>TOMAS IA</h1>
+                    <p>Nutrición Inteligente</p>
+                    <p style="font-size: 12px; opacity: 0.7; margin-top: 8px;" id="date"></p>
+                </div>
+            </div>
+            
+            <div class="container content">
+                <!-- Chat rápido -->
+                <div class="card">
+                    <h2>Registro Rápido</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <textarea id="quick-text" class="textarea" rows="2" placeholder='Ej: "Café con leche y tostadas"'></textarea>
+                        <button class="btn btn-secondary" style="width: auto; padding: 0 20px;" onclick="analyzeText()">
+                            <span id="text-icon">📝</span>
+                        </button>
+                    </div>
+                    <p style="font-size: 12px; color: #666; margin-top: 8px;">Describe tu comida para análisis rápido</p>
+                </div>
+                
+                <!-- Botones de imagen -->
+                <div class="grid-2">
+                    <button class="btn" onclick="openCamera()">
+                        <span style="font-size: 20px;">📸</span> Cámara
+                    </button>
+                    <button class="btn btn-secondary" onclick="openGallery()">
+                        <span style="font-size: 20px;">🖼️</span> Galería
+                    </button>
+                </div>
+                
+                <input type="file" id="camera-input" accept="image/*" capture="environment" onchange="handleImage(event)">
+                <input type="file" id="gallery-input" accept="image/*" onchange="handleImage(event)">
+                
+                <!-- Progreso -->
+                <div class="card">
+                    <h2>Progreso Diario</h2>
+                    <div class="progress-grid" id="circles"></div>
+                </div>
+                
+                <div class="card">
+                    <h2>Objetivos</h2>
+                    <div id="bars"></div>
+                </div>
+                
+                <div class="card hidden" id="meals-card">
+                    <h2>Comidas de Hoy</h2>
+                    <div id="meals-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Vista TO DO -->
+        <div id="view-todos" class="hidden">
+            <div class="header">
+                <div class="container">
+                    <h1>TO DO LIST</h1>
+                    <p>Organiza tu día</p>
+                </div>
+            </div>
+            
+            <div class="container content">
+                <div class="card">
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                        <input type="text" class="textarea" id="new-todo" placeholder="Nueva tarea..." style="padding: 12px 16px;">
+                        <button class="btn" style="width: auto; padding: 0 20px;" onclick="addTodo()">+</button>
+                    </div>
+                    
+                    <div class="progress-item" style="margin-bottom: 20px;">
+                        <div class="progress-circle" id="todo-circle"></div>
+                        <div class="progress-label">Completadas</div>
+                    </div>
+                    
+                    <div id="todos-list"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Vista Resumen -->
+        <div id="view-summary" class="hidden">
+            <div class="header">
+                <div class="container">
+                    <h1>Resumen</h1>
+                    <p>Últimos 7 días</p>
+                </div>
+            </div>
+            
+            <div class="container content">
+                <div class="card">
+                    <h2>Promedios Diarios</h2>
+                    <div class="grid-2" id="summary"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navegación -->
+        <nav class="nav">
+            <div class="nav-container">
+                <button class="nav-btn active" onclick="switchView('home')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Inicio</span>
+                </button>
+                <button class="nav-btn" onclick="switchView('todos')">
+                    <span class="nav-icon">✓</span>
+                    <span class="nav-label">To Do</span>
+                </button>
+                <button class="nav-btn" onclick="switchView('summary')">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Resumen</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+    
+    <!-- Modal de Imagen -->
+    <div class="modal" id="img-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Analizar Imagen</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <img id="preview" class="preview-image hidden">
+            
+            <div class="form-group">
+                <label class="form-label">Descripción (opcional)</label>
+                <textarea id="img-desc" class="textarea" rows="2" placeholder="Ej: Ensalada césar con pollo"></textarea>
+            </div>
+            
+            <div class="grid-2">
+                <button class="btn" style="background: #f0f0f0; color: #333; box-shadow: none;" onclick="closeModal()">Cancelar</button>
+                <button class="btn" id="analyze-btn" onclick="analyzeImage()">
+                    <span id="analyze-text">Analizar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const state = {
+            meals: [],
+            todos: [],
+            stats: { calories: 0, protein: 0, carbs: 0, fats: 0 },
+            goals: {
+                calories: { min: 2300, max: 2500, avg: 2400 },
+                protein: { min: 120, max: 130, avg: 125 },
+                carbs: { min: 280, max: 320, avg: 300 },
+                fats: { min: 65, max: 75, avg: 70 }
+            },
+            currentImage: null
+        };
+        
+        // Inicializar
+        async function init() {
+            document.getElementById('date').textContent = new Date().toLocaleDateString('es-ES', {
+                weekday: 'long', day: 'numeric', month: 'long'
+            });
+            
+            await loadData();
+            render();
+        }
+        
+        async function loadData() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            try {
+                const mealsData = await window.storage.get(`meals:${today}`);
+                if (mealsData) {
+                    const data = JSON.parse(mealsData.value);
+                    state.meals = data.meals || [];
+                    state.stats = data.stats || { calories: 0, protein: 0, carbs: 0, fats: 0 };
+                }
+                
+                const todosData = await window.storage.get('todos');
+                if (todosData) {
+                    state.todos = JSON.parse(todosData.value);
+                } else {
+                    state.todos = [
+                        { id: '1', text: 'Desayuno saludable', completed: false },
+                        { id: '2', text: 'Entrenamiento', completed: false }
+                    ];
+                }
+            } catch (e) {
+                state.todos = [
+                    { id: '1', text: 'Desayuno saludable', completed: false },
+                    { id: '2', text: 'Entrenamiento', completed: false }
+                ];
+            }
+        }
+        
+        async function saveData() {
+            const today = new Date().toISOString().split('T')[0];
+            await window.storage.set(`meals:${today}`, JSON.stringify({
+                meals: state.meals,
+                stats: state.stats,
+                date: today
+            }));
+        }
+        
+        async function saveTodos() {
+            await window.storage.set('todos', JSON.stringify(state.todos));
+        }
+        
+        // Análisis de texto
+        async function analyzeText() {
+            const input = document.getElementById('quick-text');
+            const text = input.value.trim();
+            if (!text) return alert('Escribe algo primero');
+            
+            const icon = document.getElementById('text-icon');
+            icon.innerHTML = '<span class="spinner"></span>';
+            
+            try {
+                const response = await fetch('/.netlify/functions/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text })
+                });
+                
+                const data = await response.json();
+                
+                state.meals.push({
+                    id: Date.now().toString(),
+                    name: data.name,
+                    calories: data.calories,
+                    protein: data.protein,
+                    carbs: data.carbs,
+                    fats: data.fats,
+                    rating: data.rating,
+                    suggestions: data.suggestions,
+                    time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+                });
+                
+                state.stats.calories += data.calories;
+                state.stats.protein += data.protein;
+                state.stats.carbs += data.carbs;
+                state.stats.fats += data.fats;
+                
+                await saveData();
+                render();
+                input.value = '';
+                
+                alert(`✅ ${data.name}\n📊 ${data.rating}/10\n💡 ${data.suggestions}`);
+            } catch (error) {
+                alert('Error al analizar. Intenta de nuevo.');
+            } finally {
+                icon.textContent = '📝';
+            }
+        }
+        
+        // Manejo de imágenes
+        function openCamera() {
+            document.getElementById('camera-input').click();
+        }
+        
+        function openGallery() {
+            document.getElementById('gallery-input').click();
+        }
+        
+        function handleImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            state.currentImage = file;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('preview').classList.remove('hidden');
+                document.getElementById('img-modal').classList.add('active');
+            };
+            reader.readAsDataURL(file);
+            
+            event.target.value = '';
+        }
+        
+        function closeModal() {
+            document.getElementById('img-modal').classList.remove('active');
+            document.getElementById('img-desc').value = '';
+            state.currentImage = null;
+        }
+        
+        async function analyzeImage() {
+            if (!state.currentImage) return;
+            
+            const btn = document.getElementById('analyze-btn');
+            const text = document.getElementById('analyze-text');
+            const desc = document.getElementById('img-desc').value.trim();
+            
+            btn.disabled = true;
+            text.innerHTML = '<span class="spinner"></span> Analizando...';
+            
+            try {
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const base64 = e.target.result.split(',')[1];
+                    
+                    const response = await fetch('/.netlify/functions/analyze-image', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            image: base64,
+                            description: desc,
+                            mimeType: state.currentImage.type
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    state.meals.push({
+                        id: Date.now().toString(),
+                        name: data.name,
+                        calories: data.calories,
+                        protein: data.protein,
+                        carbs: data.carbs,
+                        fats: data.fats,
+                        rating: data.rating,
+                        suggestions: data.suggestions,
+                        image: e.target.result,
+                        time: new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })
+                    });
+                    
+                    state.stats.calories += data.calories;
+                    state.stats.protein += data.protein;
+                    state.stats.carbs += data.carbs;
+                    state.stats.fats += data.fats;
+                    
+                    await saveData();
+                    render();
+                    closeModal();
+                    
+                    alert(`✅ ${data.name}\n📊 ${data.rating}/10\n💡 ${data.suggestions}`);
+                };
+                reader.readAsDataURL(state.currentImage);
+            } catch (error) {
+                alert('Error al analizar imagen. Intenta de nuevo.');
+            } finally {
+                btn.disabled = false;
+                text.textContent = 'Analizar';
+            }
+        }
+        
+        // Render functions
+        function createCircle(value, max, color) {
+            const pct = Math.min((value / max) * 100, 100);
+            const r = 45;
+            const c = 2 * Math.PI * r;
+            const offset = c - (pct / 100) * c;
+            
+            return `
+                <svg width="100" height="100">
+                    <circle cx="50" cy="50" r="${r}" stroke="#e0e0e0" stroke-width="8" fill="none"/>
+                    <circle cx="50" cy="50" r="${r}" stroke="${color}" stroke-width="8" fill="none"
+                        stroke-dasharray="${c}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
+                </svg>
+                <div class="progress-value">${Math.round(value)}</div>
+            `;
+        }
+        
+        function getColor(value, goal) {
+            if (value >= goal.min && value <= goal.max) return '#6B7C54';
+            if (value < goal.min) return '#D4A574';
+            return '#8B4513';
+        }
+        
+        function render() {
+            // Círculos
+            document.getElementById('circles').innerHTML = [
+                { value: state.stats.calories, max: state.goals.calories.avg, label: 'Calorías', goal: state.goals.calories },
+                { value: state.stats.protein, max: state.goals.protein.avg, label: 'Proteína', goal: state.goals.protein },
+                { value: state.stats.carbs, max: state.goals.carbs.avg, label: 'Carbos', goal: state.goals.carbs },
+                { value: state.stats.fats, max: state.goals.fats.avg, label: 'Grasas', goal: state.goals.fats }
+            ].map(item => `
+                <div class="progress-item">
+                    <div class="progress-circle">
+                        ${createCircle(item.value, item.max, getColor(item.value, item.goal))}
+                    </div>
+                    <div class="progress-label">${item.label}</div>
+                </div>
+            `).join('');
+            
+            // Barras
+            document.getElementById('bars').innerHTML = [
+                { label: 'Calorías', value: state.stats.calories, goal: state.goals.calories, unit: 'kcal' },
+                { label: 'Proteína', value: state.stats.protein, goal: state.goals.protein, unit: 'g' },
+                { label: 'Carbohidratos', value: state.stats.carbs, goal: state.goals.carbs, unit: 'g' },
+                { label: 'Grasas', value: state.stats.fats, goal: state.goals.fats, unit: 'g' }
+            ].map(item => {
+                const pct = Math.min((item.value / item.goal.avg) * 100, 100);
+                return `
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-header">
+                            <span><strong>${item.label}</strong></span>
+                            <span>${Math.round(item.value)} / ${item.goal.min}-${item.goal.max} ${item.unit}</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" style="width: ${pct}%; background: ${getColor(item.value, item.goal)};"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            // Comidas
+            const mealsCard = document.getElementById('meals-card');
+            const mealsList = document.getElementById('meals-list');
+            
+            if (state.meals.length === 0) {
+                mealsCard.classList.add('hidden');
+            } else {
+                mealsCard.classList.remove('hidden');
+                mealsList.innerHTML = state.meals.slice().reverse().map(meal => `
+                    <div class="meal-item">
+                        ${meal.image ? 
+                            `<img src="${meal.image}" class="meal-photo">` :
+                            `<div class="meal-icon">🍽️</div>`
+                        }
+                        <div class="meal-info">
+                            <div class="meal-name">
+                                ${meal.name}
+                                <span class="meal-rating">${meal.rating}/10</span>
+                                <div style="font-size: 11px; color: #999; margin-top: 2px;">${meal.time}</div>
+                            </div>
+                            <div class="meal-macros">
+                                <div>🔥 ${meal.calories} kcal</div>
+                                <div>🥩 ${meal.protein}g</div>
+                                <div>🍚 ${meal.carbs}g</div>
+                                <div>🥑 ${meal.fats}g</div>
+                            </div>
+                            <div class="meal-suggestion">${meal.suggestions}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // TODOs
+            const completed = state.todos.filter(t => t.completed).length;
+            document.getElementById('todo-circle').innerHTML = createCircle(completed, state.todos.length, '#2C3E50');
+            
+            document.getElementById('todos-list').innerHTML = state.todos.map(todo => `
+                <div class="todo-item">
+                    <input type="checkbox" class="checkbox" ${todo.completed ? 'checked' : ''} 
+                        onchange="toggleTodo('${todo.id}')">
+                    <div class="todo-text ${todo.completed ? 'completed' : ''}">${todo.text}</div>
+                    <button style="background:none;border:none;font-size:18px;" onclick="editTodo('${todo.id}')">✏️</button>
+                    <button style="background:none;border:none;font-size:18px;color:#DC3545;" onclick="deleteTodo('${todo.id}')">🗑️</button>
+                </div>
+            `).join('');
+        }
+        
+        function addTodo() {
+            const input = document.getElementById('new-todo');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            state.todos.push({ id: Date.now().toString(), text, completed: false });
+            input.value = '';
+            saveTodos();
+            render();
+        }
+        
+        function toggleTodo(id) {
+            const todo = state.todos.find(t => t.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                saveTodos();
+                render();
+            }
+        }
+        
+        function editTodo(id) {
+            const todo = state.todos.find(t => t.id === id);
+            if (!todo) return;
+            const newText = prompt('Editar:', todo.text);
+            if (newText && newText.trim()) {
+                todo.text = newText.trim();
+                saveTodos();
+                render();
+            }
+        }
+        
+        function deleteTodo(id) {
+            if (confirm('¿Eliminar?')) {
+                state.todos = state.todos.filter(t => t.id !== id);
+                saveTodos();
+                render();
+            }
+        }
+        
+        function switchView(view) {
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-todos').classList.add('hidden');
+            document.getElementById('view-summary').classList.add('hidden');
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.closest('.nav-btn').classList.add('active');
+        }
+        
+        init();
+    </script>
+</body>
+</html>

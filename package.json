@@ -1,0 +1,12 @@
+{
+  "name": "tomas-ia",
+  "version": "1.0.0",
+  "description": "TOMAS IA - Nutrición Inteligente con IA",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests\" && exit 0"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  }
+}
